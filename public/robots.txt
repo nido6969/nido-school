@@ -12,5 +12,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /api/handbook/
+Disallow: /handbook/
 
 Sitemap: https://www.nidomontessori.in/sitemap.xml
+

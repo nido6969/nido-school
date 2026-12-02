@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 
 import toddler1 from "@/assets/toddler_1.jpg";
@@ -39,6 +40,19 @@ export const Route = createFileRoute("/programs-environments")({
 
 const toddlerImages = [toddler1, toddler2, toddler3, toddler4, toddler5, toddler6, toddler7];
 const primaryImages = [primary1, primary2, primary3, primary4, primary5];
+
+function HandbookLink({ slug }: { slug: "primary" | "toddler" }) {
+  return (
+    <Link
+      to="/handbook/$slug"
+      params={{ slug }}
+      className="inline-flex items-center gap-2 rounded-full bg-[#636B2F] px-5 py-2.5 font-serif text-[15px] sm:text-[16px] font-bold text-white shadow-md transition-colors hover:bg-[#4d5324]"
+    >
+      <BookOpen className="h-4 w-4" />
+      View Handbook
+    </Link>
+  );
+}
 
 function ProgramsPage() {
   return (
@@ -106,12 +120,17 @@ function ProgramsPage() {
 
       {/* PRIMARY CLASSROOM */}
       <section className="mt-12 sm:mt-16">
-        <h2 className="font-body text-[#636B2F] text-[26px] sm:text-[34px] lg:text-[42px] font-bold">
-          Primary Classroom
-        </h2>
-        <p className="mt-1.5 font-serif text-[17px] sm:text-[20px] font-bold text-foreground">
-          Primary Classroom (Ages 2.2 - 6.5 years)
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div>
+            <h2 className="font-body text-[#636B2F] text-[26px] sm:text-[34px] lg:text-[42px] font-bold">
+              Primary Classroom
+            </h2>
+            <p className="mt-1.5 font-serif text-[17px] sm:text-[20px] font-bold text-foreground">
+              Primary Classroom (Ages 2.2 - 6.5 years)
+            </p>
+          </div>
+          <HandbookLink slug="primary" />
+        </div>
 
         <div className="mt-6 sm:mt-8 grid items-start gap-8 lg:grid-cols-[1fr_1.3fr]">
           {/* PRIMARY IMAGES COLUMN */}
@@ -273,12 +292,17 @@ function ProgramsPage() {
       {/* TODDLER COMMUNITY */}
       <section className="mt-14 sm:mt-20 grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <h2 className="font-body text-[#636B2F] text-[26px] sm:text-[34px] lg:text-[42px] font-bold">
-            Toddler Community
-          </h2>
-          <p className="mt-1.5 font-serif text-[17px] sm:text-[20px] font-bold text-foreground">
-            Toddler Community (Ages 14 months – 2.4 years)
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div>
+              <h2 className="font-body text-[#636B2F] text-[26px] sm:text-[34px] lg:text-[42px] font-bold">
+                Toddler Community
+              </h2>
+              <p className="mt-1.5 font-serif text-[17px] sm:text-[20px] font-bold text-foreground">
+                Toddler Community (Ages 14 months – 2.4 years)
+              </p>
+            </div>
+            <HandbookLink slug="toddler" />
+          </div>
 
           <div className="mt-5 space-y-6 sm:space-y-8 font-serif text-[15px] sm:text-[18px] leading-[1.7] text-[#333]">
             <div>

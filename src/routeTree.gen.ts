@@ -24,6 +24,9 @@ import { Route as BlogWpAdminRouteImport } from './routes/blog_/wp-admin'
 import { Route as BlogsBlogIdRouteImport } from './routes/blogs_/$blogId'
 import { Route as BlogsSlugRouteImport } from './routes/blogs[_].$slug'
 import { Route as BlogsWpAdminRouteImport } from './routes/blogs_/wp-admin'
+import { Route as HandbookSlugRouteImport } from './routes/handbook.$slug'
+import { Route as ApiHandbookSlugPageRouteImport } from './routes/api.handbook.$slug.$page'
+import { Route as ApiHandbookSlugSessionRouteImport } from './routes/api.handbook.$slug.session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +103,21 @@ const BlogsWpAdminRoute = BlogsWpAdminRouteImport.update({
   path: '/blogs/wp-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HandbookSlugRoute = HandbookSlugRouteImport.update({
+  id: '/handbook/$slug',
+  path: '/handbook/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHandbookSlugPageRoute = ApiHandbookSlugPageRouteImport.update({
+  id: '/api/handbook/$slug/$page',
+  path: '/api/handbook/$slug/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHandbookSlugSessionRoute = ApiHandbookSlugSessionRouteImport.update({
+  id: '/api/handbook/$slug/session',
+  path: '/api/handbook/$slug/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +135,9 @@ export interface FileRoutesByFullPath {
   '/blogs/$blogId': typeof BlogsBlogIdRoute
   '/blogs_/$slug': typeof BlogsSlugRoute
   '/blogs/wp-admin': typeof BlogsWpAdminRoute
+  '/handbook/$slug': typeof HandbookSlugRoute
+  '/api/handbook/$slug/$page': typeof ApiHandbookSlugPageRoute
+  '/api/handbook/$slug/session': typeof ApiHandbookSlugSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +155,9 @@ export interface FileRoutesByTo {
   '/blogs/$blogId': typeof BlogsBlogIdRoute
   '/blogs_/$slug': typeof BlogsSlugRoute
   '/blogs/wp-admin': typeof BlogsWpAdminRoute
+  '/handbook/$slug': typeof HandbookSlugRoute
+  '/api/handbook/$slug/$page': typeof ApiHandbookSlugPageRoute
+  '/api/handbook/$slug/session': typeof ApiHandbookSlugSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +176,9 @@ export interface FileRoutesById {
   '/blogs_/$blogId': typeof BlogsBlogIdRoute
   '/blogs_/$slug': typeof BlogsSlugRoute
   '/blogs_/wp-admin': typeof BlogsWpAdminRoute
+  '/handbook/$slug': typeof HandbookSlugRoute
+  '/api/handbook/$slug/$page': typeof ApiHandbookSlugPageRoute
+  '/api/handbook/$slug/session': typeof ApiHandbookSlugSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +198,9 @@ export interface FileRouteTypes {
     | '/blogs/$blogId'
     | '/blogs_/$slug'
     | '/blogs/wp-admin'
+    | '/handbook/$slug'
+    | '/api/handbook/$slug/$page'
+    | '/api/handbook/$slug/session'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +218,9 @@ export interface FileRouteTypes {
     | '/blogs/$blogId'
     | '/blogs_/$slug'
     | '/blogs/wp-admin'
+    | '/handbook/$slug'
+    | '/api/handbook/$slug/$page'
+    | '/api/handbook/$slug/session'
   id:
     | '__root__'
     | '/'
@@ -205,6 +238,9 @@ export interface FileRouteTypes {
     | '/blogs_/$blogId'
     | '/blogs_/$slug'
     | '/blogs_/wp-admin'
+    | '/handbook/$slug'
+    | '/api/handbook/$slug/$page'
+    | '/api/handbook/$slug/session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,6 +259,9 @@ export interface RootRouteChildren {
   BlogsBlogIdRoute: typeof BlogsBlogIdRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   BlogsWpAdminRoute: typeof BlogsWpAdminRoute
+  HandbookSlugRoute: typeof HandbookSlugRoute
+  ApiHandbookSlugPageRoute: typeof ApiHandbookSlugPageRoute
+  ApiHandbookSlugSessionRoute: typeof ApiHandbookSlugSessionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -332,6 +371,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsWpAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/handbook/$slug': {
+      id: '/handbook/$slug'
+      path: '/handbook/$slug'
+      fullPath: '/handbook/$slug'
+      preLoaderRoute: typeof HandbookSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/handbook/$slug/$page': {
+      id: '/api/handbook/$slug/$page'
+      path: '/api/handbook/$slug/$page'
+      fullPath: '/api/handbook/$slug/$page'
+      preLoaderRoute: typeof ApiHandbookSlugPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/handbook/$slug/session': {
+      id: '/api/handbook/$slug/session'
+      path: '/api/handbook/$slug/session'
+      fullPath: '/api/handbook/$slug/session'
+      preLoaderRoute: typeof ApiHandbookSlugSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -351,6 +411,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsBlogIdRoute: BlogsBlogIdRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   BlogsWpAdminRoute: BlogsWpAdminRoute,
+  HandbookSlugRoute: HandbookSlugRoute,
+  ApiHandbookSlugPageRoute: ApiHandbookSlugPageRoute,
+  ApiHandbookSlugSessionRoute: ApiHandbookSlugSessionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

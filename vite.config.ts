@@ -22,6 +22,8 @@ export default defineConfig({
     }),
     nitro({
       defaultPreset: "node-server",
+      // Protected handbook pages: bundled into the server build, never served from public/.
+      serverAssets: [{ baseName: "handbooks", dir: "./private/handbooks" }],
     }),
     react(),
     tailwindcss(),
